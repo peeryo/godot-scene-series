@@ -27,8 +27,21 @@ Export each animation as an MP4 (the **Export** button on its page) and save it 
 | E1 A patrolling slime | `videos/e1-patrolling-slime.mp4` |
 | E2 Danger zones and hurtboxes | `videos/e2-danger-zones.mp4` |
 | E3 Chase when close | `videos/e3-chase-when-close.mp4` |
+| T1 to T5, in one video | `videos/tilemaps.mp4` |
+| T6 and T7, in one video | `videos/your-own-tiles.mp4` |
+| G1 to G6, in one video | `videos/build-your-game.mp4` |
+| U1 to U3, in one video | `videos/ui.mp4` |
+| S1 to S4, in one video | `videos/sound.mp4` |
+| M1 to M3, in one video | `videos/jumping-and-platforms.mp4` |
+| M4 to M6, in one video | `videos/tools-throws-and-spawners.mp4` |
+| M7 and M8, in one video | `videos/keys-and-talking.mp4` |
+| J1 to J3, in one video | `videos/polish.mp4` |
 
 Until a file is there, its card says "Video not uploaded yet."
+
+Nine of the videos hold several episodes. In `episodes.json`, `"clip": [37.5, 75]` tells a card which seconds to play.
+
+GitHub's website only takes files up to 25 MB. For a bigger video, use **GitHub Desktop** (up to 100 MB): copy the file into the `videos` folder, commit, and push.
 
 ## Add a new episode later
 
@@ -47,13 +60,14 @@ The page loads `episodes.json` with `fetch`, which browsers block for files open
 python3 -m http.server
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. (The multi-episode videos may start from 0:00 there. They jump to the right spot on the live site.)
 
 ## Downloads
 Each topic tab has a Downloads area. The files live in `downloads/`:
 - `godot-scene-series-starter.zip`: the Players starter project
 - `godot-pickups-starter.zip`: the Pickups starter project
 - `godot-enemies-starter.zip`: the Enemies starter project
+- `godot-tilemaps-starter.zip`: the Tilemaps starter project
 - `godot-scene-series-art.zip`: the 16 x 16 art pack
 
 When a starter changes, upload the new zip into `downloads/` with the same name.

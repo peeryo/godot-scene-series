@@ -137,12 +137,55 @@
           "--accent-ink": "#FFFFFF"
         }
       },
+      "downloads": [
+        {
+          "label": "Tilemaps starter project",
+          "file": "downloads/godot-tilemaps-starter.zip",
+          "kind": "Godot 4.6",
+          "note": "The players are finished. Paint levels, make tiles solid, and walk behind trees. Tile sheets are inside."
+        },
+        {
+          "label": "Art pack",
+          "file": "downloads/godot-scene-series-art.zip",
+          "kind": "PNG files",
+          "note": "Every sprite and tile as a 16 x 16 PNG, for drawing your own replacements."
+        }
+      ]
+    },
+    {
+      "id": "game",
+      "title": "Build your game",
+      "blurb": "Put your scenes together into a game that starts, plays and ends. Then make it your own.",
+      "theme": {
+        "dark": {
+          "--bg": "#3B2316",
+          "--bg-2": "#46301F",
+          "--surface": "#523726",
+          "--surface-2": "#60432F",
+          "--ink": "#FBF1E4",
+          "--muted": "#D9C3AE",
+          "--leaf": "#8FC9A0",
+          "--accent": "#F2A65A",
+          "--accent-ink": "#3B2316"
+        },
+        "light": {
+          "--bg": "#FAF3EA",
+          "--bg-2": "#F2E7D9",
+          "--surface": "#FFFFFF",
+          "--surface-2": "#FBF6EF",
+          "--ink": "#3B2316",
+          "--muted": "#73553F",
+          "--leaf": "#2F7A48",
+          "--accent": "#A3560F",
+          "--accent-ink": "#FFFFFF"
+        }
+      },
       "downloads": []
     },
     {
       "id": "ui",
       "title": "UI",
-      "blurb": "Scores, health bars and menus that sit on top of the game.",
+      "blurb": "Scores, game over screens and menus that sit on top of the game.",
       "theme": {
         "dark": {
           "--bg": "#161B33",
@@ -164,6 +207,96 @@
           "--muted": "#525A7C",
           "--leaf": "#2F6FD8",
           "--accent": "#C2366A",
+          "--accent-ink": "#FFFFFF"
+        }
+      },
+      "downloads": []
+    },
+    {
+      "id": "sound",
+      "title": "Sound",
+      "blurb": "Sounds for every action, music that keeps playing, and a mix where you can hear both.",
+      "theme": {
+        "dark": {
+          "--bg": "#3A1528",
+          "--bg-2": "#451C31",
+          "--surface": "#52253C",
+          "--surface-2": "#602F49",
+          "--ink": "#FFF1E6",
+          "--muted": "#DDBFC6",
+          "--leaf": "#7FD1D8",
+          "--accent": "#FFC857",
+          "--accent-ink": "#3A1528"
+        },
+        "light": {
+          "--bg": "#FBF1EF",
+          "--bg-2": "#F4E4E3",
+          "--surface": "#FFFFFF",
+          "--surface-2": "#FCF5F3",
+          "--ink": "#3A1528",
+          "--muted": "#754A5C",
+          "--leaf": "#1F7680",
+          "--accent": "#8F6100",
+          "--accent-ink": "#FFFFFF"
+        }
+      },
+      "downloads": []
+    },
+    {
+      "id": "mechanics",
+      "title": "Mechanics",
+      "blurb": "One new thing your game can do in each video. Pick a few, not all of them.",
+      "theme": {
+        "dark": {
+          "--bg": "#2D3317",
+          "--bg-2": "#363D1D",
+          "--surface": "#404724",
+          "--surface-2": "#4C542D",
+          "--ink": "#F8F4E3",
+          "--muted": "#CDCBAE",
+          "--leaf": "#E4D75F",
+          "--accent": "#E08E62",
+          "--accent-ink": "#2D3317"
+        },
+        "light": {
+          "--bg": "#F6F4E6",
+          "--bg-2": "#ECEAD6",
+          "--surface": "#FFFFFF",
+          "--surface-2": "#FAF8EE",
+          "--ink": "#2D3317",
+          "--muted": "#5E6340",
+          "--leaf": "#6B6A10",
+          "--accent": "#A34A1C",
+          "--accent-ink": "#FFFFFF"
+        }
+      },
+      "downloads": []
+    },
+    {
+      "id": "polish",
+      "title": "Polish",
+      "blurb": "Small touches that make the same game feel much better. Do these last.",
+      "theme": {
+        "dark": {
+          "--bg": "#24222E",
+          "--bg-2": "#2C2A38",
+          "--surface": "#353242",
+          "--surface-2": "#413D50",
+          "--ink": "#F8F3EE",
+          "--muted": "#C3BDCB",
+          "--leaf": "#9D8FFF",
+          "--accent": "#FF7F5C",
+          "--accent-ink": "#24222E"
+        },
+        "light": {
+          "--bg": "#F5F2F6",
+          "--bg-2": "#EAE6EE",
+          "--surface": "#FFFFFF",
+          "--surface-2": "#FAF8FB",
+          "--ink": "#24222E",
+          "--muted": "#5F5A6E",
+          "--leaf": "#5B4AC4",
+          "--accent": "#B53A17",
           "--accent-ink": "#FFFFFF"
         }
       },
@@ -190,27 +323,37 @@
       "episodes": [
         "P1",
         "P2",
-        "K1"
+        "K1",
+        "T2"
       ]
     },
     {
       "id": "items-handle-themselves",
       "title": "Items handle themselves",
-      "text": "A coin is its own scene with its own Area2D. It notices the player with body_entered and removes itself with queue_free(). Give the player its own Area2D only for the exceptions: a magnet radius, an interaction range, a hurtbox, or an enemy\u2019s detection circle.",
+      "text": "A coin is its own scene with its own Area2D. It notices the player with body_entered and removes itself with queue_free(). Give the player its own Area2D only for the exceptions: a magnet radius, an interaction range, a hurtbox, or an enemy’s detection circle.",
       "episodes": [
         "K1",
         "K3",
         "P2",
         "E2",
-        "E3"
+        "E3",
+        "G4",
+        "S2",
+        "M1"
       ]
     },
     {
       "id": "calls-and-signals",
       "title": "Call it, or signal it",
-      "text": "When one scene needs another to do something, it calls a function on it, like the heart calling heal(). When a scene has news and doesn\u2019t care who hears it, it emits a signal, like the player\u2019s health_changed. Whoever cares, like the HUD, connects to it. Each scene only knows its own job.",
+      "text": "When one scene needs another to do something, it calls a function on it, like the heart calling heal(). When a scene has news and doesn’t care who hears it, it emits a signal, like the player’s health_changed. Whoever cares, like the HUD, connects to it. Each scene only knows its own job.",
       "episodes": [
-        "K2"
+        "K2",
+        "G2",
+        "G3",
+        "U1",
+        "U2",
+        "M4",
+        "M7"
       ]
     },
     {
@@ -226,7 +369,8 @@
       "title": "Top-down: the shape goes at the feet",
       "text": "In a top-down game, keep the player's collision shape small and at the feet. The head and body can then pass in front of walls and trees, which makes the 3/4 view look right.",
       "episodes": [
-        "P2"
+        "P2",
+        "T5"
       ]
     },
     {
@@ -236,7 +380,8 @@
       "episodes": [
         "P2",
         "P3",
-        "P4"
+        "P4",
+        "G6"
       ]
     },
     {
@@ -494,7 +639,7 @@
       "id": "E2",
       "topic": "enemies",
       "title": "Danger zones and hurtboxes",
-      "summary": "Spikes are an Area2D on collision layer 3. The player\u2019s Hurtbox Area2D only watches layer 3, and area_entered costs a heart.",
+      "summary": "Spikes are an Area2D on collision layer 3. The player’s Hurtbox Area2D only watches layer 3, and area_entered costs a heart.",
       "tree": [
         {
           "name": "Player",
@@ -559,9 +704,13 @@
     {
       "id": "T1",
       "topic": "tilemaps",
-      "title": "TileMapLayer basics",
-      "planned": true,
-      "summary": "Make a TileSet from a tile sheet and paint a level with a TileMapLayer.",
+      "title": "Paint a level",
+      "video": "videos/tilemaps.mp4",
+      "clip": [
+        0,
+        30
+      ],
+      "summary": "A level is a grid. Add a TileMapLayer, give it a tile sheet, then pick a tile and paint.",
       "tree": [
         {
           "name": "Level",
@@ -572,15 +721,24 @@
           "name": "Ground",
           "type": "TileMapLayer",
           "depth": 1
+        },
+        {
+          "name": "Player",
+          "type": "CharacterBody2D",
+          "depth": 1
         }
       ]
     },
     {
       "id": "T2",
       "topic": "tilemaps",
-      "title": "Collision in the tiles",
-      "planned": true,
-      "summary": "Add a physics layer to the TileSet and draw collision onto tiles, so painted walls block the player.",
+      "title": "Tiles you can stand on",
+      "video": "videos/tilemaps.mp4",
+      "clip": [
+        30,
+        60
+      ],
+      "summary": "Painted tiles aren’t solid yet. Add a physics layer to the TileSet and click each solid tile, so every copy you paint has a shape.",
       "tree": [
         {
           "name": "Level",
@@ -588,8 +746,13 @@
           "depth": 0
         },
         {
-          "name": "Walls",
+          "name": "Ground",
           "type": "TileMapLayer",
+          "depth": 1
+        },
+        {
+          "name": "Player",
+          "type": "CharacterBody2D",
           "depth": 1
         }
       ],
@@ -598,18 +761,83 @@
     {
       "id": "T3",
       "topic": "tilemaps",
-      "title": "Y-sort for top-down",
-      "planned": true,
-      "summary": "Let the player walk behind trees and in front of them, sorted by how far down the screen they are.",
+      "title": "Paint with terrains",
+      "video": "videos/tilemaps.mp4",
+      "clip": [
+        60,
+        90
+      ],
+      "summary": "Load a TileSet that already knows its edges, open the Terrains tab, and paint. Edges and corners pick themselves.",
       "tree": [
         {
-          "name": "World",
+          "name": "Level",
+          "type": "Node2D",
+          "depth": 0
+        },
+        {
+          "name": "Ground",
+          "type": "TileMapLayer",
+          "depth": 1
+        },
+        {
+          "name": "Player",
+          "type": "CharacterBody2D",
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "topic": "tilemaps",
+      "title": "Set up a terrain",
+      "video": "videos/tilemaps.mp4",
+      "clip": [
+        90,
+        120
+      ],
+      "summary": "For your own tile sheet: add a terrain set in Match Sides mode, then mark the sides of each tile that connect.",
+      "tree": [
+        {
+          "name": "Level",
+          "type": "Node2D",
+          "depth": 0
+        },
+        {
+          "name": "Ground",
+          "type": "TileMapLayer",
+          "depth": 1
+        },
+        {
+          "name": "Player",
+          "type": "CharacterBody2D",
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "topic": "tilemaps",
+      "title": "Layers and Y-sort",
+      "video": "videos/tilemaps.mp4",
+      "clip": [
+        120,
+        150
+      ],
+      "summary": "Top-down: put trees and walls on their own layer, turn on Y Sort, and put the player’s origin at the feet to walk behind things.",
+      "tree": [
+        {
+          "name": "Level",
           "type": "Node2D (Y Sort)",
           "depth": 0
         },
         {
-          "name": "Trees",
+          "name": "Ground",
           "type": "TileMapLayer",
+          "depth": 1
+        },
+        {
+          "name": "Objects",
+          "type": "TileMapLayer (Y Sort)",
           "depth": 1
         },
         {
@@ -621,11 +849,274 @@
       "bigIdea": "shape-at-the-feet"
     },
     {
+      "id": "T6",
+      "topic": "tilemaps",
+      "title": "Swap in tiles you found",
+      "video": "videos/your-own-tiles.mp4",
+      "clip": [
+        0,
+        40
+      ],
+      "summary": "Our tiles are a placeholder. Trace your level on a new layer with a set you like, then delete the old one.",
+      "tree": [
+        {
+          "name": "Main",
+          "type": "Node2D",
+          "depth": 0
+        },
+        {
+          "name": "Ground",
+          "type": "TileMapLayer (old)",
+          "depth": 1
+        },
+        {
+          "name": "NewGround",
+          "type": "TileMapLayer",
+          "depth": 1
+        },
+        {
+          "name": "Player",
+          "type": "player.tscn",
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "topic": "tilemaps",
+      "title": "Tiles that aren’t 16 x 16",
+      "video": "videos/your-own-tiles.mp4",
+      "clip": [
+        40,
+        82.5
+      ],
+      "summary": "Close to 16? Keep the size and tell Godot. 32 or 8? Resize to 50% or 200% with Nearest-neighbor. Never squash 18 into 16.",
+      "tree": [
+        {
+          "name": "Ground",
+          "type": "TileMapLayer",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "topic": "game",
+      "title": "Put it together",
+      "video": "videos/build-your-game.mp4",
+      "clip": [
+        0,
+        37.5
+      ],
+      "summary": "Make a Main scene, paint the ground, then drag in your player, coins and enemies. Edit coin.tscn once and every coin changes.",
+      "tree": [
+        {
+          "name": "Main",
+          "type": "Node2D",
+          "depth": 0
+        },
+        {
+          "name": "Ground",
+          "type": "TileMapLayer",
+          "depth": 1
+        },
+        {
+          "name": "Player",
+          "type": "player.tscn",
+          "depth": 1
+        },
+        {
+          "name": "Coin",
+          "type": "coin.tscn",
+          "depth": 1
+        },
+        {
+          "name": "Slime",
+          "type": "slime.tscn",
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "topic": "game",
+      "title": "Connect a signal",
+      "video": "videos/build-your-game.mp4",
+      "clip": [
+        37.5,
+        75
+      ],
+      "summary": "The code is right but nothing happens? Connect the signal in the Signals tab, then look for the green icon beside the function.",
+      "tree": [
+        {
+          "name": "Coin",
+          "type": "Area2D",
+          "depth": 0
+        },
+        {
+          "name": "AnimatedSprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        }
+      ],
+      "bigIdea": "calls-and-signals",
+      "code": "func _on_body_entered(body):\n    print(\"hit!\")\n    if body.is_in_group(\"player\"):\n        queue_free()"
+    },
+    {
+      "id": "G3",
+      "topic": "game",
+      "title": "Fall and respawn",
+      "video": "videos/build-your-game.mp4",
+      "clip": [
+        75,
+        112.5
+      ],
+      "summary": "A wide KillZone under the level sends the player back to the start. Getting hurt can use the same respawn().",
+      "tree": [
+        {
+          "name": "Main",
+          "type": "Node2D",
+          "depth": 0
+        },
+        {
+          "name": "Ground",
+          "type": "TileMapLayer",
+          "depth": 1
+        },
+        {
+          "name": "Player",
+          "type": "player.tscn",
+          "depth": 1
+        },
+        {
+          "name": "KillZone",
+          "type": "Area2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 2
+        }
+      ],
+      "bigIdea": "calls-and-signals",
+      "code": "# kill_zone.gd\nfunc _on_body_entered(body):\n    if body.has_method(\"respawn\"):\n        body.respawn()\n\n# player.gd\nvar start_position := Vector2.ZERO\n\nfunc _ready() -> void:\n    start_position = global_position\n\nfunc respawn() -> void:\n    global_position = start_position\n    velocity = Vector2.ZERO"
+    },
+    {
+      "id": "G4",
+      "topic": "game",
+      "title": "Reach the goal",
+      "video": "videos/build-your-game.mp4",
+      "clip": [
+        112.5,
+        152.5
+      ],
+      "summary": "A Goal is an Area2D, like the coin. Fill its Next Level slot with a level, or with your win screen at the end.",
+      "tree": [
+        {
+          "name": "Goal",
+          "type": "Area2D",
+          "depth": 0
+        },
+        {
+          "name": "Sprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        }
+      ],
+      "bigIdea": "items-handle-themselves",
+      "code": "extends Area2D\n\n@export_file(\"*.tscn\") var next_level: String\n\nfunc _on_body_entered(body):\n    if body.is_in_group(\"player\"):\n        var tree := get_tree()\n        tree.change_scene_to_file.call_deferred(next_level)"
+    },
+    {
+      "id": "G5",
+      "topic": "game",
+      "title": "Your own animation",
+      "video": "videos/build-your-game.mp4",
+      "clip": [
+        152.5,
+        192.5
+      ],
+      "summary": "Export a sprite sheet from Aseprite, add it to SpriteFrames, and name the animations to match your code: idle, run, jump.",
+      "tree": [
+        {
+          "name": "Player",
+          "type": "CharacterBody2D",
+          "depth": 0
+        },
+        {
+          "name": "AnimatedSprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "id": "G6",
+      "topic": "game",
+      "title": "Start a new project",
+      "video": "videos/build-your-game.mp4",
+      "clip": [
+        192.5,
+        230
+      ],
+      "summary": "From an empty project to a tidy one: a 320 x 180 screen, sharp pixels, named controls, and a folder for each part of the game.",
+      "tree": [
+        {
+          "name": "res://",
+          "type": "your project",
+          "depth": 0
+        },
+        {
+          "name": "player",
+          "type": "folder",
+          "depth": 1
+        },
+        {
+          "name": "enemies",
+          "type": "folder",
+          "depth": 1
+        },
+        {
+          "name": "pickups",
+          "type": "folder",
+          "depth": 1
+        },
+        {
+          "name": "levels",
+          "type": "folder",
+          "depth": 1
+        },
+        {
+          "name": "ui",
+          "type": "folder",
+          "depth": 1
+        },
+        {
+          "name": "assets",
+          "type": "folder",
+          "depth": 1
+        }
+      ],
+      "bigIdea": "one-input-map"
+    },
+    {
       "id": "U1",
       "topic": "ui",
       "title": "A score on screen",
-      "planned": true,
-      "summary": "A CanvasLayer HUD with a Label that stays put while the camera moves.",
+      "video": "videos/ui.mp4",
+      "clip": [
+        0,
+        40
+      ],
+      "summary": "The coin tells the player, the player counts, and the HUD shows it. A CanvasLayer stays put while the camera moves.",
       "tree": [
         {
           "name": "HUD",
@@ -637,54 +1128,545 @@
           "type": "Label",
           "depth": 1
         }
-      ]
+      ],
+      "bigIdea": "calls-and-signals",
+      "code": "# player.gd\nsignal coins_changed(total: int)\nvar coins := 0\n\nfunc add_coin() -> void:\n    coins += 1\n    coins_changed.emit(coins)\n\n# hud.gd\nfunc _on_player_coins_changed(total: int):\n    $ScoreLabel.text = \"Coins: \" + str(total)"
     },
     {
       "id": "U2",
       "topic": "ui",
-      "title": "A health bar",
-      "planned": true,
-      "summary": "A TextureProgressBar that updates when the player's health changes, wired up with a signal.",
+      "title": "Game over, restart and pause",
+      "video": "videos/ui.mp4",
+      "clip": [
+        40,
+        82.5
+      ],
+      "summary": "Show a screen when the player loses, pause the game, and restart. Menus need Process Mode: Always, or they pause too.",
       "tree": [
         {
-          "name": "HUD",
-          "type": "CanvasLayer",
+          "name": "GameOver",
+          "type": "CanvasLayer (Mode: Always)",
           "depth": 0
         },
         {
-          "name": "HealthBar",
-          "type": "TextureProgressBar",
+          "name": "Background",
+          "type": "ColorRect",
+          "depth": 1
+        },
+        {
+          "name": "Title",
+          "type": "Label",
+          "depth": 1
+        },
+        {
+          "name": "RestartButton",
+          "type": "Button",
+          "depth": 1
+        }
+      ],
+      "bigIdea": "calls-and-signals",
+      "code": "# main.gd\nfunc _on_player_died() -> void:\n    $GameOver.show()\n    get_tree().paused = true\n\n# game_over.gd\nfunc _on_restart_button_pressed():\n    get_tree().paused = false\n    get_tree().reload_current_scene()"
+    },
+    {
+      "id": "U3",
+      "topic": "ui",
+      "title": "Title screen",
+      "video": "videos/ui.mp4",
+      "clip": [
+        82.5,
+        122.5
+      ],
+      "summary": "A title and a Start button, anchored so they fit any window. Set it as the Main Scene so it opens first.",
+      "tree": [
+        {
+          "name": "TitleScreen",
+          "type": "Control",
+          "depth": 0
+        },
+        {
+          "name": "Background",
+          "type": "ColorRect",
+          "depth": 1
+        },
+        {
+          "name": "Title",
+          "type": "Label",
+          "depth": 1
+        },
+        {
+          "name": "StartButton",
+          "type": "Button",
+          "depth": 1
+        }
+      ],
+      "code": "func _on_start_button_pressed():\n    var tree := get_tree()\n    tree.change_scene_to_file(\"res://main.tscn\")"
+    },
+    {
+      "id": "S1",
+      "topic": "sound",
+      "title": "Add a sound",
+      "video": "videos/sound.mp4",
+      "clip": [
+        0,
+        35
+      ],
+      "summary": "One AudioStreamPlayer for each sound, and one line of code right where the action happens.",
+      "tree": [
+        {
+          "name": "Player",
+          "type": "CharacterBody2D",
+          "depth": 0
+        },
+        {
+          "name": "AnimatedSprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        },
+        {
+          "name": "JumpSound",
+          "type": "AudioStreamPlayer",
+          "depth": 1
+        }
+      ],
+      "code": "$JumpSound.play()"
+    },
+    {
+      "id": "S2",
+      "topic": "sound",
+      "title": "The coin sound that gets cut off",
+      "video": "videos/sound.mp4",
+      "clip": [
+        35,
+        75
+      ],
+      "summary": "queue_free() removes the coin and its sound together. Hide the coin, play the sound, wait for it to finish, then remove it.",
+      "tree": [
+        {
+          "name": "Coin",
+          "type": "Area2D",
+          "depth": 0
+        },
+        {
+          "name": "AnimatedSprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        },
+        {
+          "name": "CoinSound",
+          "type": "AudioStreamPlayer",
+          "depth": 1
+        }
+      ],
+      "bigIdea": "items-handle-themselves",
+      "code": "func _on_body_entered(body):\n    if body.is_in_group(\"player\"):\n        hide()\n        $CollisionShape2D.set_deferred(\"disabled\", true)\n        $CoinSound.play()\n        await $CoinSound.finished\n        queue_free()"
+    },
+    {
+      "id": "S3",
+      "topic": "sound",
+      "title": "Music that keeps playing",
+      "video": "videos/sound.mp4",
+      "clip": [
+        75,
+        115
+      ],
+      "summary": "Give the music its own scene and make it an autoload, so the song keeps going when the level changes.",
+      "tree": [
+        {
+          "name": "Music",
+          "type": "AudioStreamPlayer (Autoplay)",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "topic": "sound",
+      "title": "Fix the volume",
+      "video": "videos/sound.mp4",
+      "clip": [
+        115,
+        155
+      ],
+      "summary": "Make a Music bus and an SFX bus, then turn the music down until you can hear every jump.",
+      "tree": [
+        {
+          "name": "Master",
+          "type": "audio bus",
+          "depth": 0
+        },
+        {
+          "name": "Music",
+          "type": "song",
+          "depth": 1
+        },
+        {
+          "name": "SFX",
+          "type": "jump, coin, hurt",
           "depth": 1
         }
       ]
     },
     {
-      "id": "U3",
-      "topic": "ui",
-      "title": "Pause and game over",
-      "planned": true,
-      "summary": "Menus that pause the game tree and buttons that restart or quit.",
+      "id": "M1",
+      "topic": "mechanics",
+      "title": "Stomp an enemy",
+      "video": "videos/jumping-and-platforms.mp4",
+      "clip": [
+        0,
+        37.5
+      ],
+      "summary": "A StompArea on top of the slime notices the player landing. The slime goes away and the player bounces.",
       "tree": [
         {
-          "name": "PauseMenu",
-          "type": "CanvasLayer",
+          "name": "Slime",
+          "type": "CharacterBody2D",
           "depth": 0
         },
         {
-          "name": "Panel",
+          "name": "AnimatedSprite2D",
           "depth": 1
         },
         {
-          "name": "ResumeButton",
-          "type": "Button",
+          "name": "CollisionShape2D",
+          "depth": 1
+        },
+        {
+          "name": "StompArea",
+          "type": "Area2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
           "depth": 2
         },
         {
-          "name": "QuitButton",
-          "type": "Button",
+          "name": "DangerArea",
+          "type": "Area2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
           "depth": 2
         }
-      ]
+      ],
+      "bigIdea": "items-handle-themselves",
+      "code": "# slime.gd\nfunc _on_stomp_area_body_entered(body):\n    if body.is_in_group(\"player\"):\n        body.velocity.y = -200\n        queue_free()"
+    },
+    {
+      "id": "M2",
+      "topic": "mechanics",
+      "title": "Double jump",
+      "video": "videos/jumping-and-platforms.mp4",
+      "clip": [
+        37.5,
+        75
+      ],
+      "summary": "Count the jumps you have left, and fill them up again on the floor. A pair of boots can unlock it.",
+      "tree": [
+        {
+          "name": "Player",
+          "type": "CharacterBody2D",
+          "depth": 0
+        },
+        {
+          "name": "AnimatedSprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        }
+      ],
+      "code": "# player.gd\nvar max_jumps := 2\nvar jumps_left := 2\n\n# in _physics_process, where your jump code is\n    if is_on_floor():\n        jumps_left = max_jumps\n    if Input.is_action_just_pressed(\"jump\") \\\n            and jumps_left > 0:\n        velocity.y = JUMP_VELOCITY\n        jumps_left -= 1"
+    },
+    {
+      "id": "M3",
+      "topic": "mechanics",
+      "title": "Moving platform",
+      "video": "videos/jumping-and-platforms.mp4",
+      "clip": [
+        75,
+        115
+      ],
+      "summary": "An AnimatableBody2D with a tween that goes there and back forever. The player rides along with no extra code.",
+      "tree": [
+        {
+          "name": "MovingPlatform",
+          "type": "AnimatableBody2D",
+          "depth": 0
+        },
+        {
+          "name": "Sprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        }
+      ],
+      "code": "# moving_platform.gd\nextends AnimatableBody2D\n\n@export var move_by := Vector2(80, 0)\n@export var seconds := 2.0\n\nfunc _ready() -> void:\n    var start := position\n    var tween := create_tween().set_loops()\n    tween.set_process_mode(\n            Tween.TWEEN_PROCESS_PHYSICS)\n    tween.tween_property(self, \"position\",\n            start + move_by, seconds)\n    tween.tween_property(self, \"position\",\n            start, seconds)"
+    },
+    {
+      "id": "M4",
+      "topic": "mechanics",
+      "title": "Swing a hammer",
+      "video": "videos/tools-throws-and-spawners.mp4",
+      "clip": [
+        0,
+        47.5
+      ],
+      "summary": "A Hammer area turns on for a moment and calls take_hit() on what it touches. Works on crates, or anything else with a take_hit().",
+      "tree": [
+        {
+          "name": "Player",
+          "type": "CharacterBody2D",
+          "depth": 0
+        },
+        {
+          "name": "AnimatedSprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        },
+        {
+          "name": "Hammer",
+          "type": "Area2D",
+          "depth": 1
+        },
+        {
+          "name": "Sprite2D",
+          "depth": 2
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 2
+        }
+      ],
+      "bigIdea": "calls-and-signals",
+      "code": "# hammer.gd\nextends Area2D\n\nfunc _ready() -> void:\n    hide()\n    monitoring = false\n\nfunc swing() -> void:\n    show()\n    monitoring = true\n    await get_tree().create_timer(0.2).timeout\n    hide()\n    monitoring = false\n\nfunc _on_body_entered(body):\n    if body.has_method(\"take_hit\"):\n        body.take_hit(1)\n\n# crate.gd\nvar health := 2\n\nfunc take_hit(damage: int) -> void:\n    health -= damage\n    if health <= 0:\n        queue_free()"
+    },
+    {
+      "id": "M5",
+      "topic": "mechanics",
+      "title": "Throw a snowball",
+      "video": "videos/tools-throws-and-spawners.mp4",
+      "clip": [
+        47.5,
+        92.5
+      ],
+      "summary": "Make a copy of the snowball scene each time you throw. It flies the way you face, hits, and cleans up after itself.",
+      "tree": [
+        {
+          "name": "Snowball",
+          "type": "Area2D",
+          "depth": 0
+        },
+        {
+          "name": "Sprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        },
+        {
+          "name": "Notifier",
+          "type": "VisibleOnScreenNotifier2D",
+          "depth": 1
+        }
+      ],
+      "code": "# snowball.gd\nextends Area2D\n\nvar dir := 1.0\n\nfunc _physics_process(delta: float) -> void:\n    position.x += dir * 200 * delta\n\nfunc _on_body_entered(body):\n    if body.is_in_group(\"player\"): return\n    if body.has_method(\"take_hit\"):\n        body.take_hit(1)\n    queue_free()\n\nfunc _on_notifier_screen_exited():\n    queue_free()\n\n# player.gd\nconst SNOWBALL := preload(\"res://snowball.tscn\")\nvar facing := 1.0\n\nfunc throw_ball() -> void:\n    var ball = SNOWBALL.instantiate()\n    ball.dir = facing\n    get_parent().add_child(ball)\n    ball.global_position = global_position"
+    },
+    {
+      "id": "M6",
+      "topic": "mechanics",
+      "title": "Enemy spawner",
+      "video": "videos/tools-throws-and-spawners.mp4",
+      "clip": [
+        92.5,
+        132.5
+      ],
+      "summary": "A timer says when, markers say where, and a limit stops the level from filling up.",
+      "tree": [
+        {
+          "name": "Spawner",
+          "type": "Node2D",
+          "depth": 0
+        },
+        {
+          "name": "Timer",
+          "depth": 1
+        },
+        {
+          "name": "Spots",
+          "type": "Node2D",
+          "depth": 1
+        },
+        {
+          "name": "Marker2D",
+          "type": "one for each place",
+          "depth": 2
+        }
+      ],
+      "code": "# spawner.gd\nextends Node2D\n\nconst SLIME := preload(\"res://slime.tscn\")\n\n@export var limit := 5\n\nfunc _on_timer_timeout():\n    var tree := get_tree()\n    var all = tree.get_nodes_in_group(\"enemies\")\n    if all.size() >= limit:\n        return\n    var slime = SLIME.instantiate()\n    add_child(slime)\n    var spot = $Spots.get_children().pick_random()\n    slime.global_position = spot.global_position"
+    },
+    {
+      "id": "M7",
+      "topic": "mechanics",
+      "title": "Key and door",
+      "video": "videos/keys-and-talking.mp4",
+      "clip": [
+        0,
+        40
+      ],
+      "summary": "The key is a pickup the player counts. The door blocks the way, and opens when someone with a key comes close.",
+      "tree": [
+        {
+          "name": "Door",
+          "type": "StaticBody2D",
+          "depth": 0
+        },
+        {
+          "name": "Sprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        },
+        {
+          "name": "OpenArea",
+          "type": "Area2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 2
+        }
+      ],
+      "bigIdea": "calls-and-signals",
+      "code": "# key.gd\nfunc _on_body_entered(body):\n    if body.has_method(\"add_key\"):\n        body.add_key()\n        queue_free()\n\n# player.gd\nvar keys := 0\n\nfunc add_key() -> void:\n    keys += 1\n\n# door.gd\nfunc _on_open_area_body_entered(body):\n    if body.is_in_group(\"player\"):\n        if body.keys > 0:\n            body.keys -= 1\n            queue_free()"
+    },
+    {
+      "id": "M8",
+      "topic": "mechanics",
+      "title": "Talk to a character",
+      "video": "videos/keys-and-talking.mp4",
+      "clip": [
+        40,
+        87.5
+      ],
+      "summary": "Walk up, press interact, and read the next line. Type each character’s lines in the Inspector.",
+      "tree": [
+        {
+          "name": "Cat",
+          "type": "Area2D",
+          "depth": 0
+        },
+        {
+          "name": "AnimatedSprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        },
+        {
+          "name": "Bubble",
+          "type": "PanelContainer",
+          "depth": 1
+        },
+        {
+          "name": "Label",
+          "depth": 2
+        }
+      ],
+      "code": "# cat.gd\nextends Area2D\n\n@export var lines: Array[String]\nvar line := 0\nvar player_near := false\n\nfunc _ready() -> void:\n    $Bubble.hide()\n\nfunc _on_body_entered(body):\n    if body.is_in_group(\"player\"):\n        player_near = true\n\nfunc _on_body_exited(body):\n    if body.is_in_group(\"player\"):\n        player_near = false\n        $Bubble.hide()\n\nfunc _unhandled_input(event) -> void:\n    if player_near:\n        if event.is_action_pressed(\"interact\"):\n            next_line()\n\nfunc next_line() -> void:\n    if line < lines.size():\n        $Bubble/Label.text = lines[line]\n        $Bubble.show()\n        line += 1\n    else:\n        $Bubble.hide()\n        line = 0"
+    },
+    {
+      "id": "J1",
+      "topic": "polish",
+      "title": "Screenshake",
+      "video": "videos/polish.mp4",
+      "clip": [
+        0,
+        45
+      ],
+      "summary": "Nudge the camera by a random amount that fades to nothing. Call it when something big happens.",
+      "tree": [
+        {
+          "name": "Player",
+          "type": "CharacterBody2D",
+          "depth": 0
+        },
+        {
+          "name": "AnimatedSprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        },
+        {
+          "name": "Camera2D",
+          "depth": 1
+        }
+      ],
+      "code": "# camera.gd\nextends Camera2D\n\nvar power := 0.0\n\nfunc shake(amount: float) -> void:\n    power = amount\n\nfunc _process(delta: float) -> void:\n    power = move_toward(power, 0.0, 12 * delta)\n    offset.x = randf_range(-power, power)\n    offset.y = randf_range(-power, power)\n\n# player.gd, where you get hurt\n$Camera2D.shake(4)"
+    },
+    {
+      "id": "J2",
+      "topic": "polish",
+      "title": "Particles",
+      "video": "videos/polish.mp4",
+      "clip": [
+        45,
+        85
+      ],
+      "summary": "One burst of little squares, left behind right where the coin was. Use the same scene for enemies and landings.",
+      "tree": [
+        {
+          "name": "Burst",
+          "type": "CPUParticles2D",
+          "depth": 0
+        }
+      ],
+      "code": "# burst.gd\nextends CPUParticles2D\n\nfunc _ready() -> void:\n    emitting = true\n\nfunc _on_finished() -> void:\n    queue_free()\n\n# coin.gd\nconst BURST := preload(\"res://burst.tscn\")\n\nfunc _on_body_entered(body):\n    if body.is_in_group(\"player\"):\n        var burst = BURST.instantiate()\n        burst.position = position\n        get_parent().add_child(burst)\n        queue_free()"
+    },
+    {
+      "id": "J3",
+      "topic": "polish",
+      "title": "Hit flash",
+      "video": "videos/polish.mp4",
+      "clip": [
+        85,
+        125
+      ],
+      "summary": "Turn the sprite bright white, then let a tween fade it back. One quick flash shows that a hit counted.",
+      "tree": [
+        {
+          "name": "Crate",
+          "type": "StaticBody2D",
+          "depth": 0
+        },
+        {
+          "name": "Sprite2D",
+          "depth": 1
+        },
+        {
+          "name": "CollisionShape2D",
+          "depth": 1
+        }
+      ],
+      "code": "func flash() -> void:\n    var sprite = $Sprite2D\n    sprite.modulate = Color(10, 10, 10)\n    var tween := create_tween()\n    tween.tween_property(sprite, \"modulate\",\n            Color.WHITE, 0.2)\n\nfunc take_hit(damage: int) -> void:\n    health -= damage\n    flash()\n    if health <= 0:\n        queue_free()"
     }
   ]
 }

@@ -101,6 +101,11 @@ nav a:focus-visible, .chip:focus-visible, .idea-link:focus-visible { outline: 3p
 .placeholder strong { display: block; color: var(--ink); font: 700 18px/1.3 var(--display); margin-bottom: 4px; }
 .ep-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .ep-body > p { margin: 0; }
+.ep-body > .signal-note { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.signal-note svg { flex: none; width: 20px; height: 20px; margin-top: 1px; padding: 3px; border-radius: 5px; background: #1d2a22; fill: none; stroke: #5CE68A; stroke-width: 2.2; }
+.signal-note b { flex: none; color: var(--accent); }
+.signal-note code { font-family: var(--mono); font-size: .92em; }
+.ep-body > .clip-note { color: var(--muted); font: 400 14px/1.4 var(--mono); }
 
 /* the node tree, drawn like the editor's scene panel */
 .tree { list-style: none; margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--bg-2); font: 400 15px/1.3 var(--mono); display: flex; flex-direction: column; gap: 6px; overflow-x: auto; }
@@ -179,8 +184,36 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule)
     if (e.planned || !e.video) {
       return '<div class="screen"><div class="placeholder"><div><strong>Planned episode</strong>The animation for this one is still to come.</div></div></div>';
     }
-    return '<div class="screen"><video controls playsinline preload="metadata" src="' + esc(e.video) + '"></video>' +
+    return '<div class="screen"><video controls playsinline preload="metadata" src="' + esc(e.video) + (e.clip ? '#t=' + e.clip[0] : '') + '"' + (e.clip ? ' data-start="' + e.clip[0] + '" data-end="' + e.clip[1] + '"' : '') + '></video>' +
       '<div class="placeholder" hidden><div><strong>Video not uploaded yet</strong>Add ' + esc(e.video) + ' to the repo.</div></div></div>';
+  }
+
+  // Some topics keep all their episodes in one MP4. "clip": [start, end] (seconds) plays just one episode's part of it.
+  function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function playClip(v) {
+    var start = +v.dataset.start, end = +v.dataset.end - 0.06;
+    function watch() {
+      if (v.paused) return;
+      if (v.currentTime >= end) { v.pause(); v.currentTime = end; return; }
+      requestAnimationFrame(watch);
+    }
+    v.addEventListener('play', function () {
+      if (v.currentTime >= end - 0.1 || v.currentTime < start - 0.3) v.currentTime = start;
+      watch();
+    });
+    v.addEventListener('timeupdate', function () { if (!v.paused && v.currentTime > end) { v.pause(); v.currentTime = end; } });
+    v.addEventListener('seeking', function () {
+      if (v.currentTime < start - 0.3) v.currentTime = start;
+      else if (v.currentTime > end + 0.3) v.currentTime = end;
+    });
+  }
+
+  // Signals are always connected in the Signals tab. await is the one exception, so its cards say why.
+  function signalNote(code) {
+    var icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H9M6 4L10 8L6 12M12 2H14.5V14H12"/></svg>', out = '';
+    if (/func _on_/.test(code)) out += '<p class="signal-note">' + icon + '<span>Connect each <code>_on_</code> function in the Signals tab. Then look for the green icon beside it.</span></p>';
+    if (/await /.test(code)) out += '<p class="signal-note"><b>Different</b><span><code>await</code> waits for a signal right there. There is nothing to connect, so it has no green icon.</span></p>';
+    return out;
   }
 
   function cardHtml(e) {
@@ -189,8 +222,9 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule)
       '<div class="ep-head"><span class="ep-id">' + esc(e.id) + '</span><h3>' + esc(e.title) + '</h3>' +
         (e.watchFirst ? '<span class="tag first">Watch first</span>' : '') + (e.planned ? '<span class="tag">Planned</span>' : '') + '</div>' +
       screenHtml(e) +
-      '<div class="ep-body"><p>' + esc(e.summary) + '</p>' + treeHtml(e.tree || []) +
-        (e.code ? '<pre><code>' + esc(e.code) + '</code></pre>' : '') +
+      '<div class="ep-body"><p>' + esc(e.summary) + '</p>' +
+        (e.clip ? '<p class="clip-note">Runs from ' + clock(e.clip[0]) + ' to ' + clock(e.clip[1]) + ' on the video’s clock.</p>' : '') + treeHtml(e.tree || []) +
+        (e.code ? '<pre><code>' + esc(e.code) + '</code></pre>' + signalNote(e.code) : '') +
         (idea ? '<a class="idea-link" href="#big-ideas" data-idea="' + esc(idea.id) + '"><b>Big idea</b><span>' + esc(idea.title) + '</span></a>' : '') +
       '</div></article>';
   }
@@ -217,10 +251,11 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule)
         return '<div class="dl-card"><div class="dl-top"><b>' + esc(f.label) + '</b>' + (f.kind ? '<small>' + esc(f.kind) + '</small>' : '') + '</div>' +
           (f.note ? '<p>' + esc(f.note) + '</p>' : '') + '<a href="' + esc(f.file) + '" download>Download</a></div>';
       }).join('') + '</div>' :
-      '<p class="dl-none">The starter project for this series arrives with its first episode.</p>') + '</section>';
+      '<p class="dl-none">Nothing to download here. Build these in your own project.</p>') + '</section>';
     view.innerHTML = '<section class="intro"><h2>' + esc(t.title) + '</h2><p>' + esc(t.blurb) + '</p>' + dl + '</section><div class="grid" style="margin-top:22px">' + eps.map(cardHtml).join('') + '</div>';
     renderTabs(t.id);
     view.querySelectorAll('video').forEach(function (v) {
+      if (v.dataset.end) playClip(v);
       v.addEventListener('error', function () { v.hidden = true; v.nextElementSibling.hidden = false; });
     });
     view.querySelectorAll('.idea-link').forEach(function (a) {
